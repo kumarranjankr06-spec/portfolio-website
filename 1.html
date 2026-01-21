@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #0e0e0e;
+  color: #eaeaea;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ---------- NAV ---------- */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+  background: rgba(14,14,14,0.6);
+  backdrop-filter: blur(10px);
+}
+
+nav a {
+  color: #eaeaea;
+  text-decoration: none;
+  margin-left: 2rem;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #7CFF00;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* ---------- SECTIONS ---------- */
+section {
+  min-height: 100vh;
+  padding: 6rem 8vw;
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 span {
+  display: inline-block;
+  font-size: 4rem;
+  font-weight: 700;
+}
+
+.hero p {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+/* ---------- PROJECTS ---------- */
+.projects {
+  flex-direction: column;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  width: 100%;
+}
+
+.project-card {
+  background: #161616;
+  padding: 2rem;
+  border-radius: 14px;
+  transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+}
+
+/* ---------- SKILLS ---------- */
+.skills {
+  flex-direction: column;
+}
+
+.skill {
+  width: 100%;
+  margin-bottom: 1.2rem;
+}
+
+.skill span {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.bar {
+  height: 8px;
+  background: #222;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  width: 0;
+  background: #7CFF00;
+}
+
+/* ---------- CONTACT ---------- */
+.contact {
+  flex-direction: column;
+}
+
+button {
+  margin-top: 2rem;
+  padding: 1rem 3rem;
+  font-size: 1.1rem;
+  background: #7CFF00;
+  color: #000;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+#cursor{
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 10px;
+    width: 10px;
+    border-radius: 10px;
+    background-color: white;
+}
+#intro{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content:flex-start;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div>Portfolio</div>
+  <div>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1 class="hero-text">
+    <span>Frontend</span>
+    <span>Developer</span>
+  </h1>
+  <p>Building interactive, animated, and performance-focused web experiences.</p>
+</section>
+
+<section id="projects" class="projects">
+  <h2>Projects</h2>
+  <div class="project-grid">
+    <div class="project-card" onclick="window.location.href='https://kumarranjankr06-spec.github.io/Calculator/'">Project One : Calculator</div>
+     <div class="project-card" onclick="window.location.href='https://kumarranjankr06-spec.github.io/Calculator/'">Project One : weather app </div>
+    <div class="project-card" onclick="window.location.href='https://kumarranjankr06-spec.github.io/HTML-and-CSS/'">Project Two : Guess the number</div>
+    <div class="project-card" onclick="window.location.href='index.html'">Project Three : portfolio website</div>
+    <div class="project-card" onclick="window.location.href='https://kumarranjankr06-spec.github.io/Bat-ball-and-Wicket-game/'">Project Three : bat ball wicket</div>
+  </div>
+</section>
+
+<section id="skills" class="skills">
+  <h2>Skills</h2>
+
+  <div class="skill">
+    <span>HTML / CSS</span>
+    <div class="bar"><div class="fill" data-width="90%"></div></div>
+  </div>
+
+  <div class="skill">
+    <span>JavaScript</span>
+    <div class="bar"><div class="fill" data-width="85%"></div></div>
+  </div>
+
+  <div class="skill">
+    <span>GSAP / Animations</span>
+    <div class="bar"><div class="fill" data-width="80%"></div></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Let’s Build Something</h2><br><br><hr>
+  <div id="intro">
+        <div>Name : Ranjan Kumar Singh</div><br>
+        <div>college : Bansal Institute of Research and technology</div><br>
+        <div>Address : Bhopal , India</div><br>
+        <div>contact no : 9304908806</div><br>
+        <div>Email-Id : kumarranjankr06@gmail.com</div><br>
+        <div>Linked-in ID : <a href="https://www.linkedin.com/in/ranjan-kumar-singh-aa1822336?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">link</a></div>
+  </div>
+  
+  
+</section>
+<div id="cursor"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",(dest) => {
+    gsap.to(cursor,{
+        x:dest.clientX,
+        y:dest.clientY,
+        ease:"bounce"
+    })
+})
+/* Hero text reveal */
+gsap.from(".hero-text span", {
+  y: 60,
+  opacity: 0,
+  stagger: 0.1,
+  duration: 4,
+  ease: "power3.out"
+});
+
+/* Project cards */
+gsap.from(".project-card", {
+  scrollTrigger: {
+    trigger: ".projects",
+    start: "top 80%"
+  },
+  y: 60,
+  opacity: 0,
+  stagger: 0.15,
+  duration: 0.6
+});
+
+/* Skill bars */
+document.querySelectorAll(".fill").forEach(bar => {
+  gsap.to(bar, {
+    width: bar.dataset.width,
+    scrollTrigger: {
+      trigger: bar,
+      start: "top 85%"
+    },
+    duration: 1,
+    ease: "bounce.in"
+  });
+});
+</script>
+
+</body>
+</html>

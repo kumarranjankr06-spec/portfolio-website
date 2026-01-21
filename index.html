@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+    }
+    body{
+        background-color: chartreuse;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+    #grid{
+        width: 100vw;
+        height: 100lvh;
+        display: grid;
+        grid-template-columns: repeat(10,1fr);
+        gap: 2px;
+    }
+    .cell{
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        cursor: pointer;
+        border-color: chartreuse;
+        border-radius: 5px;
+    }
+    #b{
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background-color: aqua;
+        height: 10rem;
+        width: 30rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+    }
+    .dis{
+        font-size: 3.5rem;
+        color: white;
+        pointer-events: none;
+    }
+    #Proceed{
+        background-color: black;
+        color: greenyellow;
+        height: 4rem;
+        width: 22rem;
+        font-size: 2rem;
+        border: none;
+        margin: none;
+    }
+</style>
+<body>
+    <div id="grid"></div>
+    <div id="r" class="dis">R</div>
+    <div id="a" class="dis">A</div>
+    <div id="n" class="dis">N</div>
+    <div id="j" class="dis">J</div>
+    <div id="a1" class="dis">A</div>
+    <div id="n1" class="dis">N</div>
+
+    <div id="k" class="dis">K</div>
+    <div id="u" class="dis">U</div>
+    <div id="m" class="dis">M</div>
+    <div id="a2" class="dis">A</div>
+    <div id="r2" class="dis">R</div>
+
+    <div id="s" class="dis">S</div>
+    <div id="i" class="dis">I</div>
+    <div id="n2" class="dis">N</div>
+    <div id="g" class="dis">G</div>
+    <div id="h" class="dis">H</div>
+    <button id="Proceed" onclick="window.location.href='1.html'">Proceed Further</button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <Script>
+        const grid=document.getElementById("grid");
+        for(let i=0;i<50;i++){
+            const cell=document.createElement("div");
+            cell.className="cell";
+            grid.appendChild(cell);
+        }
+        const cells=document.querySelectorAll(".cell");
+        cells.forEach((cell) => {
+            cell.addEventListener("mouseenter",() => {
+                gsap.to(cell,{
+                    backgroundColor:"yellowgreen",
+                    delay:0
+                    ,duration:0.115,
+                    overwrite:"auto"
+                })
+            })
+            cell.addEventListener("mouseleave",() => {
+                gsap.to(cell,{
+                    backgroundColor:"black",
+                    delay:0,
+                    duration:0.115,
+                    overwrite:"auto"
+                })
+            })
+        })
+        const q=gsap.timeline();
+        q.to("#r",{y:-400,x:300})
+        q.to("#a",{y:-465,x:340})
+        q.to("#n",{y:-528,x:380})
+        q.to("#j",{y:-590,x:425})
+        q.to("#a1",{y:-655,x:450})
+         q.to("#n1",{y:-720,x:500})
+
+         q.to("#k",{y:-782,x:600})
+         q.to("#u",{y:-845,x:645})
+         q.to("#m",{y:-910,x:690})
+         q.to("#a2",{y:-975,x:740})
+         q.to("#r2",{y:-1040,x:780})
+
+         q.to("#s",{y:-1105,x:890})
+         q.to("#i",{y:-1170,x:920})
+         q.to("#n2",{y:-1233,x:940})
+         q.to("#g",{y:-1297,x:980})
+         q.to("#h",{y:-1360,x:1020})
+
+         gsap.to("#Proceed",{y:-1300,x:500})
+    </Script>
+</body>
+</html>
